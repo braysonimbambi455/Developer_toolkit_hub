@@ -74,15 +74,16 @@
       min-width: 0;
     }
 
-    /* ---------- NEW: LOGO IMAGE STYLES ---------- */
+    /* ---------- LOGO IMAGE STYLES ---------- */
     .logo-img {
       width: 48px;
       height: 48px;
-      object-fit: cover;
+      object-fit: contain;
       border-radius: 12px;
       box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25);
       flex-shrink: 0;
       background: #ffffff;
+      padding: 2px;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -727,7 +728,7 @@
   <div class="header">
     <div class="container header-inner">
       <div class="logo-area">
-        <img src="logo.jpg" alt="DevToolkit Hub logo" class="logo-img" width="48" height="48">
+        <img src="dev_logo.jpg" alt="DevToolkit Hub logo" class="logo-img" width="48" height="48">
         <div class="logo-text">
           <h1>DevToolkit Hub</h1>
           <span>developer's essential toolkit</span>
