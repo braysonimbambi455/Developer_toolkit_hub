@@ -6,7 +6,411 @@
   <title>DevToolkit Hub | Essential Developer Tools + Convertors & AI</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #eef2ff;
+      --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #818cf8;
+      --primary-dark: #6366f1;
+      --primary-light: #1e1b4b;
+      --shadow: 0 1px 3px rgba(0,0,0,0.4);
+      --shadow-lg: 0 10px 25px -5px rgba(0,0,0,0.5), 0 8px 10px -6px rgba(0,0,0,0.3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.875rem 1.25rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-img {
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--primary-light);
+    }
+
+    .logo-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .logo-text span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Search */
+    .search-section {
+      margin: 1.75rem 0 1.25rem;
+    }
+
+    .search-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrapper > i {
+      position: absolute;
+      left: 1.1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    #searchInput {
+      width: 100%;
+      padding: 0.95rem 1.1rem 0.95rem 2.9rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--shadow);
+    }
+
+    #searchInput:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px var(--primary-light);
+    }
+
+    #searchInput::placeholder { color: var(--text-muted); }
+
+    /* Category filters */
+    .category-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px -2px rgba(99,102,241,0.4);
+    }
+
+    body.dark .filter-btn.active {
+      color: #0b1120;
+    }
+
+    /* Tools grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.1rem;
+      margin-bottom: 3rem;
+    }
+
+    .tool-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tool-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), #a855f7);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+
+    .tool-card:hover::before { opacity: 1; }
+
+    .tool-icon {
+      width: 46px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 12px;
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    body.dark .tool-icon { color: var(--primary); }
+
+    .tool-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .tool-badge {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .tool-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 1rem;
+      flex-grow: 1;
+    }
+
+    .tool-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .tool-category {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .tool-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-decoration: none;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      background: var(--primary-light);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .tool-link:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    body.dark .tool-link:hover { color: #0b1120; }
+
+    /* No results */
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    .no-results i {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
+      margin-top: 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    footer p { margin: 0.25rem 0; }
+
+    .footer-copyright {
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      opacity: 0.7;
+    }
+
+    /* Back to top */
+    .back-to-top {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px -4px rgba(99,102,241,0.5);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 40;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+
+    body.dark .back-to-top { color: #0b1120; }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .header-inner { padding: 0.75rem 1rem; }
+      .logo-text h1 { font-size: 1rem; }
+      .logo-text span { font-size: 0.7rem; }
+      .theme-toggle span { display: none; }
+      .theme-toggle { padding: 0.55rem; }
+      .tools-grid { grid-template-columns: 1fr; }
+      .logo-img { width: 40px; height: 40px; }
+    }
+  </style>
 </head>
 <body>
   <div class="header">
@@ -47,7 +451,377 @@
     <i class="fas fa-arrow-up"></i>
   </button>
 
-  <script src="utils.js"></script>
-  <script src="app.js"></script>
+  <!-- ============ TOOLS DATA (inlined, no fetch) ============ -->
+  <script type="application/json" id="toolsData">
+[
+  { "id": 1, "name": "JSON Formatter & Validator", "description": "Beautify, minify, validate and lint JSON data with syntax highlighting. Essential for debugging API responses, config files, and detecting missing commas or brackets.", "category": "Code Utilities", "url": "https://jsonformatter.org/", "icon": "fa-brackets-curly" },
+  { "id": 2, "name": "Regex101", "description": "Build, test, and debug regular expressions interactively. Provides detailed explanations of pattern components, real-time matching, and quick reference library.", "category": "Regex Tools", "url": "https://regex101.com/", "icon": "fa-terminal" },
+  { "id": 3, "name": "Prettier Playground", "description": "Opinionated code formatter for JS, CSS, HTML, JSON, Markdown. Automatically reformats code to consistent style, eliminating spacing debates in teams.", "category": "Code Utilities", "url": "https://prettier.io/playground/", "icon": "fa-magic" },
+  { "id": 4, "name": "CodePen", "description": "Front-end sandbox to prototype HTML, CSS & JS snippets live. Share 'pens' with others, test responsive designs, and explore community components.", "category": "Sandbox & IDE", "url": "https://codepen.io/", "icon": "fa-pen-fancy" },
+  { "id": 5, "name": "Postman", "description": "Complete API platform for building, testing, documenting, and monitoring APIs. Supports REST, GraphQL, SOAP, gRPC with environment variables and automation.", "category": "API Tools", "url": "https://www.postman.com/", "icon": "fa-cloud-arrow-up" },
+  { "id": 6, "name": "Insomnia REST", "description": "Open-source API client with intuitive interface for GraphQL, REST, and gRPC. Features request chaining, code generation, and plugin support.", "category": "API Tools", "url": "https://insomnia.rest/", "icon": "fa-database" },
+  { "id": 7, "name": "HTTPie", "description": "Modern CLI HTTP client with human-friendly syntax, syntax highlighting, JSON support, and simple commands like 'http GET example.com'.", "category": "API Tools", "url": "https://httpie.io/", "icon": "fa-globe" },
+  { "id": 8, "name": "Coolors", "description": "Superfast color palette generator with lock/adjust/export features. Includes WCAG contrast checking for accessibility compliance.", "category": "Design & Color", "url": "https://coolors.co/", "icon": "fa-palette" },
+  { "id": 9, "name": "ColorHexa", "description": "Color encyclopedia: convert between HEX, RGB, CMYK, HSL. Generates shades, tints, complementary schemes, and color blindness simulations.", "category": "Design & Color", "url": "https://www.colorhexa.com/", "icon": "fa-eye-dropper" },
+  { "id": 10, "name": "UI Gradients", "description": "Curated gradient backgrounds with ready-to-use CSS snippets. Perfect for modern UI design, hero sections, and buttons.", "category": "Design & Color", "url": "https://uigradients.com/", "icon": "fa-fill-drip" },
+  { "id": 11, "name": "Git Cheat Sheet", "description": "Interactive Git commands reference: merge, rebase, stash, log, branching strategies. Essential for beginners and quick syntax lookup.", "category": "Git & Workflow", "url": "https://www.atlassian.com/git/tutorials/atlassian-git-cheatsheet", "icon": "fa-code-branch" },
+  { "id": 12, "name": "Learn Git Branching", "description": "Visual, interactive tutorial teaching branching and merging through animated diagrams. Includes rebasing, cherry-picking, and conflict resolution.", "category": "Git & Workflow", "url": "https://learngitbranching.js.org/", "icon": "fa-diagram-project" },
+  { "id": 13, "name": "GitHub CLI Manual", "description": "Official documentation for GitHub's CLI tool. Manage issues, PRs, repositories, and workflows directly from terminal.", "category": "Git & Workflow", "url": "https://cli.github.com/", "icon": "fa-github" },
+  { "id": 14, "name": "GTmetrix", "description": "Analyze site speed with detailed Core Web Vitals scores (LCP, FID, CLS). Provides actionable recommendations for image optimization and caching.", "category": "Performance", "url": "https://gtmetrix.com/", "icon": "fa-gauge-high" },
+  { "id": 15, "name": "PageSpeed Insights", "description": "Google's official performance tool measuring mobile/desktop metrics. Offers field data from Chrome UX Report and lab diagnostics.", "category": "Performance", "url": "https://pagespeed.web.dev/", "icon": "fa-chart-line" },
+  { "id": 16, "name": "Can I Use", "description": "Browser support tables for HTML5, CSS3, JavaScript APIs. Essential for cross-browser feature decisions and polyfill planning.", "category": "Compatibility", "url": "https://caniuse.com/", "icon": "fa-browsers" },
+  { "id": 17, "name": "DevToys (Web)", "description": "Swiss army knife: Base64 encode/decode, JWT debugger, hash generator (MD5/SHA), UUID creator, JSON/YAML converter, Lorem Ipsum generator.", "category": "Dev Utilities", "url": "https://devtoys.app/", "icon": "fa-wrench" },
+  { "id": 18, "name": "Base64 Encoder/Decoder", "description": "Quickly convert text or files to/from Base64. Useful for embedding images in CSS, encoding API credentials, or decoding strings.", "category": "Dev Utilities", "url": "https://www.base64decode.org/", "icon": "fa-exchange-alt" },
+  { "id": 19, "name": "Diff Checker", "description": "Compare text, JSON, code files, or images side-by-side. Highlights differences line-by-line and character-by-character for code reviews.", "category": "Dev Utilities", "url": "https://www.diffchecker.com/", "icon": "fa-code-compare" },
+  { "id": 20, "name": "DB Diagram", "description": "Draw ER diagrams using simple DSL and auto-generate SQL DDL scripts for MySQL, PostgreSQL, SQL Server, and SQLite.", "category": "Database", "url": "https://dbdiagram.io/", "icon": "fa-diagram-project" },
+  { "id": 21, "name": "ReqBin", "description": "Online API testing tool: inspect requests, headers, response logs, status codes. Supports multiple HTTP methods and custom headers.", "category": "API Tools", "url": "https://reqbin.com/", "icon": "fa-share" },
+  { "id": 22, "name": "GetConvertor", "description": "Universal file converter supporting images, video, audio, documents (PDF, DOCX), e-books. Compress, resize, and convert between dozens of formats.", "category": "Converters & Utilities", "url": "https://getconvertor.com/", "icon": "fa-file-arrow-up" },
+  { "id": 23, "name": "Ndovesha AI", "description": "AI-powered platform for content generation, code assistance, data insights, and smart automation workflows using advanced language models.", "category": "AI & Machine Learning", "url": "https://ndovesha.ai/", "icon": "fa-brain" },
+  { "id": 24, "name": "Savanna Fibre Speedtest", "description": "Internet speed testing tool measuring ping, download/upload speeds, and network reliability. Kenya-based infrastructure testing.", "category": "Network & Speed", "url": "https://savannafibre.co.ke/speedtest.php", "icon": "fa-tachometer-alt" },
+  { "id": 25, "name": "Lovable.ai", "description": "Generative AI assistant for rapid prototyping, design suggestions, and conversational development help. Ideal for brainstorming and UI inspiration.", "category": "AI & Machine Learning", "url": "https://lovable.ai/", "icon": "fa-robot" },
+  { "id": 26, "name": "CyberChef", "description": "The cyber Swiss army knife — encryption (AES, DES, RSA), encoding (Base64, Hex, URL), compression, data analysis, and format conversion.", "category": "Dev Utilities", "url": "https://gchq.github.io/CyberChef/", "icon": "fa-kitchen-set" },
+  { "id": 27, "name": "Internet Archive", "description": "Massive digital library with Wayback Machine for historical web pages, API access for automated archiving, plus books, software, and media.", "category": "Dev Utilities", "url": "https://archive.org/", "icon": "fa-archive" },
+  { "id": 28, "name": "DocuSign", "description": "World's leading e-signature platform: send, sign, and manage agreements securely. Integrates with CRM, HR, and legal workflows. Audit trail included.", "category": "E-Sign & Docs", "url": "https://www.docusign.com/", "icon": "fa-file-signature" },
+  { "id": 29, "name": "Dropbox Sign", "description": "Simple, elegant e-signature (formerly HelloSign). Request signatures, templates, and API for seamless document workflows. Integrates with Dropbox, Gmail, Slack.", "category": "E-Sign & Docs", "url": "https://www.dropbox.com/sign", "icon": "fa-pen-square" },
+  { "id": 30, "name": "Adobe Acrobat Online", "description": "Edit, convert, compress, sign, and fill PDFs directly in your browser. Features OCR, merge, split, and protect PDFs with password or permissions.", "category": "E-Sign & Docs", "url": "https://www.adobe.com/acrobat/online.html", "icon": "fa-file-pdf" },
+  { "id": 31, "name": "Sejda PDF", "description": "Desktop-like PDF editing in the browser. Edit text, merge, split, compress, convert, sign, and OCR PDFs. No watermarks, generous free tier.", "category": "E-Sign & Docs", "url": "https://www.sejda.com/", "icon": "fa-file-alt" },
+  { "id": 32, "name": "Mobbin", "description": "A vast reference library of real-world UI patterns and user flows from top apps. Perfect for benchmarking competitors and finding proven design solutions.", "category": "Design & UX", "url": "https://mobbin.com/", "icon": "fa-mobile-screen" },
+  { "id": 33, "name": "Dribbble", "description": "A community for designers to share visual concepts. Great for exploring cutting-edge aesthetics, micro-interactions, and mood boards during the early creative stages.", "category": "Design & UX", "url": "https://dribbble.com/", "icon": "fa-basketball" },
+  { "id": 34, "name": "VisualSitemaps", "description": "Crawls websites to generate a visual sitemap. Incredibly useful for UX audits, redesign planning, and understanding a site's high-level structure.", "category": "Design & UX", "url": "https://visualsitemaps.com/", "icon": "fa-sitemap" },
+  { "id": 35, "name": "Figma", "description": "The industry standard for collaborative UI/UX design. Browser-based, all-in-one tool for wireframing, high-fidelity design, prototyping, and creating design systems. Real-time collaboration and massive plugin ecosystem.", "category": "Wireframing & Prototyping", "url": "https://www.figma.com/", "icon": "fa-pen-ruler" },
+  { "id": 36, "name": "UXPin", "description": "A code-based design tool that stands out for creating prototypes with production-like fidelity. Merge feature uses real React components directly in designs, and Forge AI generates layouts from your own component library. Outputs production-ready code.", "category": "Wireframing & Prototyping", "url": "https://www.uxpin.com/", "icon": "fa-code" },
+  { "id": 37, "name": "Axure RP", "description": "The go-to tool for complex, enterprise-level prototypes that require advanced conditional logic, dynamic data, and detailed documentation. Steeper learning curve but unmatched for intricate workflows.", "category": "Wireframing & Prototyping", "url": "https://www.axure.com/", "icon": "fa-diagram-project" },
+  { "id": 38, "name": "Balsamiq", "description": "Focuses on low-fidelity wireframing with a deliberately 'sketched' look. Perfect for early-stage brainstorming when you want to focus on layout and structure without getting distracted by colors or fine details.", "category": "Wireframing & Prototyping", "url": "https://balsamiq.com/", "icon": "fa-pencil" },
+  { "id": 39, "name": "Sketch", "description": "A long-standing favorite, particularly for Mac users. Offers robust vector editing and prototyping experience with a mature plugin ecosystem.", "category": "Wireframing & Prototyping", "url": "https://www.sketch.com/", "icon": "fa-vector-square" },
+  { "id": 40, "name": "ProtoPie", "description": "Specializes in creating high-fidelity, interactive prototypes with advanced animations, gesture recognition, and even sensor-based interactions (like using a device's gyroscope). Ideal for mobile and micro-interaction-heavy projects.", "category": "Wireframing & Prototyping", "url": "https://www.protopie.io/", "icon": "fa-cubes" },
+  { "id": 41, "name": "UXPin Forge", "description": "An AI assistant that works with your design system's real components to generate, edit, and iterate on layouts from text prompts, URLs, or images.", "category": "AI-Powered Design", "url": "https://www.uxpin.com/forge", "icon": "fa-wand-magic-sparkles" },
+  { "id": 42, "name": "OpenStitch", "description": "A free, open-source tool that runs locally on your machine. Describe a UI in natural language, upload a screenshot, or draw a sketch, and it will generate working HTML code. Explore ideas and create prototypes without needing cloud services.", "category": "AI-Powered Design", "url": "https://openstitch.ai/", "icon": "fa-stitch" },
+  { "id": 43, "name": "designforge", "description": "A command-line interface (CLI) tool for generating UI designs. Supports multiple AI providers (like Vercel v0) and can generate designs in HTML, React, or even as images from simple text prompts.", "category": "AI-Powered Design", "url": "https://designforge.ai/", "icon": "fa-terminal" },
+  { "id": 44, "name": "Visily", "description": "An AI-powered wireframing and prototyping tool. Turns hand-drawn sketches or screenshots into editable digital wireframes and high-fidelity prototypes. Very beginner-friendly.", "category": "AI-Powered Design", "url": "https://www.visily.ai/", "icon": "fa-paintbrush" },
+  { "id": 45, "name": "Gridinsoft", "description": "Comprehensive security suite: anti-malware, anti-ransomware, and system protection. Features real-time scanning, behavioral analysis, and web protection. Also offers free online tools like file scanner and URL checker.", "category": "Security & Antivirus", "url": "https://gridinsoft.com/", "icon": "fa-shield-hal" },
+  { "id": 46, "name": "SEOStudio Tools", "description": "A massive collection of 200+ free online tools for SEO, text, image, YouTube, web management, and development. Includes keyword research, backlink analysis, YouTube tag extraction, meta tag generators, and more. Used over 10 million times.", "category": "SEO & Marketing", "url": "https://seostudio.tools/", "icon": "fa-chart-simple" },
+  { "id": 47, "name": "Unpaywall", "description": "Free research papers. Browser extension that finds legal, free versions of paywalled academic articles. Access millions of open-access papers instantly.", "category": "Research & Academia", "url": "https://unpaywall.org/", "icon": "fa-unlock" },
+  { "id": 48, "name": "Open Library", "description": "Borrow books online from the Internet Archive's massive catalog. Over 3 million books available for free borrowing, including classics and modern titles.", "category": "Research & Academia", "url": "https://openlibrary.org/", "icon": "fa-book-open" },
+  { "id": 49, "name": "DOAJ", "description": "Directory of Open Access Journals. Find free academic journals across all disciplines. Quality-controlled, peer-reviewed open access research.", "category": "Research & Academia", "url": "https://doaj.org/", "icon": "fa-journal-whills" },
+  { "id": 50, "name": "AlternativeTo", "description": "Find app alternatives for any software. Crowdsourced recommendations for free, open-source, or paid alternatives across all platforms.", "category": "App Discovery", "url": "https://alternativeto.net/", "icon": "fa-arrows-rotate" },
+  { "id": 51, "name": "JustWatch", "description": "Find where to stream any movie or TV show. Aggregates streaming availability across Netflix, Prime, Disney+, Hulu, and 400+ services worldwide.", "category": "Entertainment", "url": "https://justwatch.com/", "icon": "fa-tv" },
+  { "id": 52, "name": "Project Gutenberg", "description": "70,000+ free books. The original digital library with classic literature, historical texts, and public domain works in multiple formats (ePub, Kindle, HTML).", "category": "Research & Academia", "url": "https://gutenberg.org/", "icon": "fa-book" },
+  { "id": 53, "name": "OpenStax", "description": "Free textbooks from Rice University. Peer-reviewed, openly licensed college textbooks for high-enrollment courses. Save thousands on textbook costs.", "category": "Research & Academia", "url": "https://openstax.org/", "icon": "fa-graduation-cap" },
+  { "id": 54, "name": "Open Culture", "description": "Free courses, audiobooks, movies, language lessons, and e-books from top universities. Curated collection of 1,700+ free online courses.", "category": "Research & Academia", "url": "https://openculture.com/", "icon": "fa-landmark" },
+  { "id": 55, "name": "Wolfram Alpha", "description": "Solve complex problems with computational intelligence. Math, science, engineering, statistics, data analysis, and real-world knowledge answers.", "category": "AI & Problem Solving", "url": "https://wolframalpha.com/", "icon": "fa-calculator" },
+  { "id": 56, "name": "Photopea", "description": "Photoshop alternative in your browser. Full-featured image editor with layers, masks, filters, and PSD support. Free, no installation required.", "category": "Image & Video", "url": "https://photopea.com/", "icon": "fa-image" },
+  { "id": 57, "name": "Squoosh", "description": "Compress images with Google's open-source tool. Compare compression algorithms visually, adjust quality, and export optimized images.", "category": "Image & Video", "url": "https://squoosh.app/", "icon": "fa-compress" },
+  { "id": 58, "name": "Remove.bg", "description": "Remove image backgrounds automatically with AI. One-click background removal for product photos, portraits, and graphics.", "category": "Image & Video", "url": "https://remove.bg/", "icon": "fa-eraser" },
+  { "id": 59, "name": "Cleanup.pictures", "description": "Remove objects, people, text, and defects from images with AI. Magic eraser tool that fills in backgrounds seamlessly.", "category": "Image & Video", "url": "https://cleanup.pictures/", "icon": "fa-wand-magic" },
+  { "id": 60, "name": "Unscreen", "description": "Remove video backgrounds without a green screen. AI-powered background removal for videos and GIFs, no editing skills needed.", "category": "Image & Video", "url": "https://unscreen.com/", "icon": "fa-film" },
+  { "id": 61, "name": "Carbon", "description": "Create beautiful images of your code. Customize syntax themes, fonts, backgrounds, and export for social media, presentations, or documentation.", "category": "Code & Developer Tools", "url": "https://carbon.now.sh/", "icon": "fa-camera" },
+  { "id": 62, "name": "Ray.so", "description": "Create elegant code screenshots. Multiple themes, padding options, and export formats. Perfect for sharing code snippets in blog posts or slides.", "category": "Code & Developer Tools", "url": "https://ray.so/", "icon": "fa-crop" },
+  { "id": 63, "name": "Shots.so", "description": "Create beautiful product mockups. Device frames (iPhone, MacBook, browser), gradient backgrounds, and 3D transforms for screenshots.", "category": "Code & Developer Tools", "url": "https://shots.so/", "icon": "fa-mobile-screen" },
+  { "id": 64, "name": "SmartMockups", "description": "Create stunning product mockups with 1000+ templates. Generate realistic device mockups from your screenshots in seconds.", "category": "Code & Developer Tools", "url": "https://smartmockups.com/", "icon": "fa-desktop" },
+  { "id": 65, "name": "Have I Been Pwned", "description": "Check if your email or phone number has been in data breaches. 12B+ breached accounts from thousands of data leaks.", "category": "Privacy & Security", "url": "https://haveibeenpwned.com/", "icon": "fa-shield-hal" },
+  { "id": 66, "name": "VirusTotal", "description": "Scan files and URLs for malware with 70+ antivirus engines. Analyze suspicious files, domains, and IPs for security threats.", "category": "Privacy & Security", "url": "https://virustotal.com/", "icon": "fa-virus" },
+  { "id": 67, "name": "Privnote", "description": "Self-destructing notes. Send encrypted messages that self-destruct after being read. No signup, no tracking, maximum privacy.", "category": "Privacy & Security", "url": "https://privnote.com/", "icon": "fa-note-sticky" },
+  { "id": 68, "name": "Temp-Mail", "description": "Temporary email addresses. Disposable email for signups, verification, and spam protection. Multiple domains, no registration required.", "category": "Privacy & Security", "url": "https://temp-mail.org/", "icon": "fa-envelope" },
+  { "id": 69, "name": "File.io", "description": "Temporary file sharing. Upload files and get a link that self-destructs after download. Encrypted storage with no account needed.", "category": "Privacy & Security", "url": "https://file.io/", "icon": "fa-paperclip" },
+  { "id": 70, "name": "Archive.ph", "description": "Save webpages permanently. Create snapshots of web pages that will never change. Bypass paywalls and preserve content.", "category": "Privacy & Security", "url": "https://archive.ph/", "icon": "fa-floppy-disk" },
+  { "id": 71, "name": "SimilarSites", "description": "Find similar websites. Enter a URL and discover related sites in the same niche. Great for competitive research and finding alternatives.", "category": "Web Utilities", "url": "https://similarsites.com/", "icon": "fa-sitemap" },
+  { "id": 72, "name": "Radio Garden", "description": "Explore global radio stations on a 3D globe. Spin the world and listen to live radio from any city. 30,000+ stations worldwide.", "category": "Music & Audio", "url": "https://radio.garden/", "icon": "fa-globe" },
+  { "id": 73, "name": "Every Noise", "description": "Discover music genres. Interactive map of 6,000+ genres with audio samples. From vaporwave to shoegaze, explore the entire musical spectrum.", "category": "Music & Audio", "url": "https://everynoise.com/", "icon": "fa-music" },
+  { "id": 74, "name": "Tunefind", "description": "Find songs from TV shows and movies. Search by episode, character moment, or scene description to identify that song stuck in your head.", "category": "Music & Audio", "url": "https://tunefind.com/", "icon": "fa-tv-music" },
+  { "id": 75, "name": "Music for Programming", "description": "Focus music curated for coding sessions. Ambient, electronic, and instrumental mixes designed to enhance concentration and flow state.", "category": "Music & Audio", "url": "https://musicforprogramming.net/", "icon": "fa-headphones" },
+  { "id": 76, "name": "myNoise", "description": "Custom background sounds. 200+ sound generators (rain, keyboards, coffee shop, storms) with customizable frequency profiles for focus and relaxation.", "category": "Music & Audio", "url": "https://mynoise.net/", "icon": "fa-sliders" },
+  { "id": 77, "name": "Coffitivity", "description": "Café ambience for focus. Studies show moderate ambient noise boosts creative thinking. Stream coffee shop sounds while working.", "category": "Music & Audio", "url": "https://coffitivity.com/", "icon": "fa-mug-hot" },
+  { "id": 78, "name": "Elicit", "description": "AI research assistant that automates literature reviews. Find relevant papers, extract key information, and synthesize findings across studies.", "category": "AI & Problem Solving", "url": "https://elicit.org/", "icon": "fa-flask" },
+  { "id": 79, "name": "Consensus", "description": "AI-powered search engine for scientific research. Get evidence-backed answers from peer-reviewed studies with citation tracking.", "category": "AI & Problem Solving", "url": "https://consensus.app/", "icon": "fa-check-double" },
+  { "id": 80, "name": "Connected Papers", "description": "Explore research connections visually. Enter a paper and see a graph of related work, citations, and prior/derivative studies.", "category": "AI & Problem Solving", "url": "https://connectedpapers.com/", "icon": "fa-project-diagram" },
+  { "id": 81, "name": "Semantic Scholar", "description": "AI-powered academic search engine from Allen Institute. 200M+ papers with citation context, influential citations, and research feeds.", "category": "AI & Problem Solving", "url": "https://semanticscholar.org/", "icon": "fa-search" },
+  { "id": 82, "name": "SciSpace", "description": "Understand research papers with AI. Get explanations of complex jargon, math, and tables. Chat with PDFs and extract key insights.", "category": "AI & Problem Solving", "url": "https://scispace.com/", "icon": "fa-comments" },
+  { "id": 83, "name": "Summarize.tech", "description": "YouTube summaries powered by AI. Get concise summaries of long videos, lectures, and tutorials without watching the entire thing.", "category": "AI & Problem Solving", "url": "https://summarize.tech/", "icon": "fa-scissors" },
+  { "id": 84, "name": "Phind", "description": "AI search engine for developers. Get code answers with explanations, documentation references, and working examples for technical questions.", "category": "AI & Problem Solving", "url": "https://phind.com/", "icon": "fa-code" },
+  { "id": 85, "name": "CodeBeautify", "description": "Format, beautify, and validate code. Supports JSON, XML, HTML, CSS, JavaScript, SQL, and more. Also includes converters and minifiers.", "category": "Code & Developer Tools", "url": "https://codebeautify.org/", "icon": "fa-broom" },
+  { "id": 86, "name": "Explainshell", "description": "Understand terminal commands. Paste any shell command and get an explanation of each part: flags, arguments, pipes, and operators.", "category": "Code & Developer Tools", "url": "https://explainshell.com/", "icon": "fa-terminal" },
+  { "id": 87, "name": "Raindrop.io", "description": "Bookmark manager for the modern web. Save, organize, and share bookmarks with collections, tags, full-text search, and cross-device sync.", "category": "Web Utilities", "url": "https://raindrop.io/", "icon": "fa-bookmark" },
+  { "id": 88, "name": "DownDetector", "description": "Check outages and problems. Real-time status for websites, services, and apps. User-reported and monitored service outages worldwide.", "category": "Web Utilities", "url": "https://downdetector.com/", "icon": "fa-signal" },
+  { "id": 89, "name": "TinEye", "description": "Reverse image search engine. Upload an image to find where it appears online, check for unauthorized use, and discover higher-resolution versions.", "category": "Image & Video", "url": "https://tineye.com/", "icon": "fa-magnifying-glass" },
+  { "id": 90, "name": "Fast.com", "description": "Internet speed test by Netflix. Simple, ad-free test measuring download speed, upload speed, and connection latency on any device.", "category": "Web Utilities", "url": "https://fast.com/", "icon": "fa-gauge" },
+  { "id": 91, "name": "Smallpdf", "description": "All-in-one PDF toolkit: compress, convert, merge, split, edit, e-sign, and protect PDFs. Clean interface, works entirely in the browser, no installation.", "category": "E-Sign & Docs", "url": "https://smallpdf.com/", "icon": "fa-file-pdf" },
+  { "id": 92, "name": "iLovePDF", "description": "Merge, split, compress, convert, and edit PDFs. 25+ free PDF tools with batch processing and no watermarks.", "category": "Web Utilities", "url": "https://ilovepdf.com/", "icon": "fa-file-pdf" },
+  { "id": 93, "name": "10MinuteMail", "description": "Temporary email that lasts 10 minutes (extendable). Keep your real inbox clean from spam and unwanted newsletters.", "category": "Privacy & Security", "url": "https://10minutemail.com/", "icon": "fa-clock" },
+  { "id": 94, "name": "Favicon.io", "description": "Quickly generate favicons from text, images, or emoji. Create favicon packages (ICO, PNG, SVG) with a live preview, plus a favicon checker and converter. Free, no signup required.", "category": "Design & Color", "url": "https://favicon.io/", "icon": "fa-icons" }
+]
+  </script>
+
+  <!-- ============ UTILS (inlined) ============ -->
+  <script>
+  const iconMap = {
+    "fa-brackets-curly": "fas fa-brackets-curly",
+    "fa-terminal": "fas fa-terminal",
+    "fa-magic": "fas fa-magic",
+    "fa-pen-fancy": "fas fa-pen-fancy",
+    "fa-cloud-arrow-up": "fas fa-cloud-arrow-up",
+    "fa-database": "fas fa-database",
+    "fa-globe": "fas fa-globe",
+    "fa-palette": "fas fa-palette",
+    "fa-eye-dropper": "fas fa-eye-dropper",
+    "fa-fill-drip": "fas fa-fill-drip",
+    "fa-code-branch": "fas fa-code-branch",
+    "fa-diagram-project": "fas fa-diagram-project",
+    "fa-github": "fab fa-github",
+    "fa-gauge-high": "fas fa-gauge-high",
+    "fa-chart-line": "fas fa-chart-line",
+    "fa-browsers": "fas fa-browsers",
+    "fa-wrench": "fas fa-wrench",
+    "fa-exchange-alt": "fas fa-exchange-alt",
+    "fa-code-compare": "fas fa-code-compare",
+    "fa-table": "fas fa-table",
+    "fa-laptop-code": "fas fa-laptop-code",
+    "fa-share": "fas fa-share",
+    "fa-file-arrow-up": "fas fa-file-arrow-up",
+    "fa-brain": "fas fa-brain",
+    "fa-tachometer-alt": "fas fa-tachometer-alt",
+    "fa-robot": "fas fa-robot",
+    "fa-kitchen-set": "fas fa-kitchen-set",
+    "fa-archive": "fas fa-archive",
+    "fa-file-signature": "fas fa-file-signature",
+    "fa-pen-square": "fas fa-pen-square",
+    "fa-file-pdf": "fas fa-file-pdf",
+    "fa-file-alt": "fas fa-file-alt",
+    "fa-mobile-screen": "fas fa-mobile-screen-button",
+    "fa-basketball": "fas fa-basketball",
+    "fa-sitemap": "fas fa-sitemap",
+    "fa-pen-ruler": "fas fa-pen-ruler",
+    "fa-code": "fas fa-code",
+    "fa-pencil": "fas fa-pencil",
+    "fa-vector-square": "fas fa-vector-square",
+    "fa-cubes": "fas fa-cubes",
+    "fa-wand-magic-sparkles": "fas fa-wand-magic-sparkles",
+    "fa-stitch": "fas fa-stitch",
+    "fa-paintbrush": "fas fa-paintbrush",
+    "fa-shield-hal": "fas fa-shield-hal",
+    "fa-chart-simple": "fas fa-chart-simple",
+    "fa-unlock": "fas fa-unlock",
+    "fa-book-open": "fas fa-book-open",
+    "fa-journal-whills": "fas fa-journal-whills",
+    "fa-book": "fas fa-book",
+    "fa-graduation-cap": "fas fa-graduation-cap",
+    "fa-landmark": "fas fa-landmark",
+    "fa-arrows-rotate": "fas fa-arrows-rotate",
+    "fa-tv": "fas fa-tv",
+    "fa-calculator": "fas fa-calculator",
+    "fa-flask": "fas fa-flask",
+    "fa-check-double": "fas fa-check-double",
+    "fa-project-diagram": "fas fa-project-diagram",
+    "fa-search": "fas fa-search",
+    "fa-comments": "fas fa-comments",
+    "fa-scissors": "fas fa-scissors",
+    "fa-image": "fas fa-image",
+    "fa-compress": "fas fa-compress",
+    "fa-eraser": "fas fa-eraser",
+    "fa-wand-magic": "fas fa-wand-magic",
+    "fa-film": "fas fa-film",
+    "fa-magnifying-glass": "fas fa-magnifying-glass",
+    "fa-camera": "fas fa-camera",
+    "fa-crop": "fas fa-crop",
+    "fa-desktop": "fas fa-desktop",
+    "fa-broom": "fas fa-broom",
+    "fa-virus": "fas fa-virus",
+    "fa-note-sticky": "fas fa-note-sticky",
+    "fa-envelope": "fas fa-envelope",
+    "fa-clock": "fas fa-clock",
+    "fa-paperclip": "fas fa-paperclip",
+    "fa-floppy-disk": "fas fa-floppy-disk",
+    "fa-music": "fas fa-music",
+    "fa-tv-music": "fas fa-tv",
+    "fa-headphones": "fas fa-headphones",
+    "fa-sliders": "fas fa-sliders",
+    "fa-mug-hot": "fas fa-mug-hot",
+    "fa-bookmark": "fas fa-bookmark",
+    "fa-signal": "fas fa-signal",
+    "fa-gauge": "fas fa-gauge",
+    "fa-icons": "fas fa-icons",
+    "default": "fas fa-tools"
+  };
+
+  function getIconClass(iconName) {
+    return iconMap[iconName] || "fas fa-code";
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  function getUniqueCategories(tools) {
+    const cats = tools.map(t => t.category);
+    return [...new Set(cats)].sort();
+  }
+  </script>
+
+  <!-- ============ APP (inlined) ============ -->
+  <script>
+  let toolsDatabase = [];
+  let activeCategory = "All";
+  let searchQuery = "";
+  let debounceTimeout;
+
+  const toolsContainer = document.getElementById("toolsGridContainer");
+  const categoryContainer = document.getElementById("categoryFiltersContainer");
+  const searchInput = document.getElementById("searchInput");
+  const darkToggle = document.getElementById("darkModeToggle");
+  const backToTop = document.getElementById("backToTop");
+
+  function loadTools() {
+    try {
+      const raw = document.getElementById("toolsData").textContent;
+      toolsDatabase = JSON.parse(raw);
+      if (!Array.isArray(toolsDatabase)) {
+        throw new Error("Tools data is not an array");
+      }
+      initializeApp();
+    } catch (error) {
+      console.error('Failed to load tools:', error);
+      toolsContainer.innerHTML = `<div class="no-results"><i class="fas fa-exclamation-triangle"></i> Failed to load tools. Please try again later.</div>`;
+    }
+  }
+
+  function initializeApp() {
+    renderCategoryFilters();
+    renderTools();
+    initDarkMode();
+    logToolkitStats();
+    darkToggle.addEventListener('click', toggleDarkMode);
+    searchInput.addEventListener('input', handleSearchInput);
+    initBackToTop();
+  }
+
+  function initBackToTop() {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
+    }, { passive: true });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  function getFilteredTools() {
+    return toolsDatabase.filter(tool => {
+      const matchesCategory = activeCategory === "All" || tool.category === activeCategory;
+      const q = searchQuery.toLowerCase();
+      const matchesSearch = searchQuery === "" ||
+        tool.name.toLowerCase().includes(q) ||
+        tool.description.toLowerCase().includes(q) ||
+        tool.category.toLowerCase().includes(q);
+      return matchesCategory && matchesSearch;
+    });
+  }
+
+  function renderCategoryFilters() {
+    const categories = getUniqueCategories(toolsDatabase);
+    const buttonsHtml = `
+      <button class="filter-btn ${activeCategory === "All" ? "active" : ""}" data-category="All">✨ All Tools</button>
+      ${categories.map(cat => `
+        <button class="filter-btn ${activeCategory === cat ? "active" : ""}" data-category="${escapeHtml(cat)}">${escapeHtml(cat)}</button>
+      `).join('')}
+    `;
+    categoryContainer.innerHTML = buttonsHtml;
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const category = btn.getAttribute("data-category");
+        if (category) {
+          activeCategory = category;
+          searchQuery = searchInput.value;
+          renderCategoryFilters();
+          renderTools();
+        }
+      });
+    });
+  }
+
+  function renderTools() {
+    const filtered = getFilteredTools();
+    if (filtered.length === 0) {
+      toolsContainer.innerHTML = `<div class="no-results"><i class="fas fa-binoculars"></i> No matching tools found.<br> Try different keywords or clear filters ✨</div>`;
+      return;
+    }
+    const cardsHtml = filtered.map(tool => {
+      const iconClass = getIconClass(tool.icon);
+      const toolName = escapeHtml(tool.name);
+      const toolDesc = escapeHtml(tool.description);
+      const toolCategory = escapeHtml(tool.category);
+      const toolUrl = escapeHtml(tool.url);
+      return `
+        <div class="tool-card" data-id="${tool.id}">
+          <div class="tool-icon"><i class="${iconClass}"></i></div>
+          <div class="tool-title">${toolName}<span class="tool-badge">${toolCategory}</span></div>
+          <div class="tool-desc">${toolDesc}</div>
+          <div class="tool-footer">
+            <span class="tool-category"><i class="fas fa-tag"></i> ${toolCategory}</span>
+            <a href="${toolUrl}" class="tool-link" target="_blank" rel="noopener noreferrer">
+              <i class="fas fa-external-link-alt"></i> Open
+            </a>
+          </div>
+        </div>
+      `;
+    }).join('');
+    toolsContainer.innerHTML = cardsHtml;
+  }
+
+  function handleSearchInput() {
+    clearTimeout(debounceTimeout);
+    debounceTimeout = setTimeout(() => {
+      searchQuery = searchInput.value;
+      renderTools();
+    }, 250);
+  }
+
+  function initDarkMode() {
+    const stored = localStorage.getItem('devtoolkit_theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const isDark = stored === 'dark' || (stored === null && prefersDark);
+    if (isDark) {
+      document.body.classList.add('dark');
+      updateToggleIcon(true);
+    } else {
+      document.body.classList.remove('dark');
+      updateToggleIcon(false);
+    }
+  }
+
+  function updateToggleIcon(isDark) {
+    const icon = darkToggle.querySelector('i');
+    const span = darkToggle.querySelector('span');
+    if (isDark) {
+      icon.className = 'fas fa-sun';
+      span.innerText = 'Light mode';
+    } else {
+      icon.className = 'fas fa-moon';
+      span.innerText = 'Dark mode';
+    }
+  }
+
+  function toggleDarkMode() {
+    const isDark = document.body.classList.toggle('dark');
+    localStorage.setItem('devtoolkit_theme', isDark ? 'dark' : 'light');
+    updateToggleIcon(isDark);
+  }
+
+  function logToolkitStats() {
+    const categories = getUniqueCategories(toolsDatabase);
+    console.log(`🚀 DevToolkit Hub loaded: ${toolsDatabase.length} tools across ${categories.length} categories.`);
+  }
+
+  loadTools();
+  </script>
 </body>
 </html>
